@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Me - HTML Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 20px;
+      margin: 20px;
+    }
+    .contact-info {
+      font-family: Arial, sans-serif;
+      font-size: 20px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    form {
+      color: red;
+    }
+    input[type="text"],
+    input[type="email"] {
+      border: 1px solid red;
+      width: 300px;
+      height: 35px;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    textarea {
+      border: 1px solid red;
+      width: 300px;
+      height: 150px;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    button {
+      font-size: 22px;
+      padding: 8px 20px;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Contact Me</h1>
+  <div class="contact-info">
+    <p>Feel free to contact me through my phone number: 0720628320.</p>
+    <p>You can contact me through my email address: <a href="mailto:mokayadavison@gmail.com">mokayadavison@gmail.com</a></p>
+  </div>
+
+  <form id="myForm">
+    <label for="fname">Enter Your Name*:</label><br />
+    <input type="text" id="fname" name="fname" required /><br />
+
+    <label for="email">Email Address*:</label><br />
+    <input type="email" id="email" name="email" required /><br />
+
+    <label for="messageSubject">Message Subject:</label><br />
+    <input type="text" id="messageSubject" name="messageSubject" /><br />
+
+    <label for="report">Enter Your Message:</label><br />
+    <textarea id="report" name="report" rows="6" cols="40"></textarea><br />
+
+    <input type="checkbox" id="copy" name="copy" />
+    <label for="copy">E-mail a copy of this message to your own address.</label><br />
+
+    <button type="submit" id="sendbtn" disabled>Send</button>
+  </form>
+
+  <script>
+    const form = document.getElementById("myForm");
+    const sendbtn = document.getElementById("sendbtn");
+
+    function validateForm() {
+      sendbtn.disabled = !form.checkValidity();
+    }
+
+    form.addEventListener("input", validateForm);
+    form.addEventListener("change", validateForm);
+    validateForm();
+  </script>
+
+</body>
+</html>
